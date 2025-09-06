@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LoveTrackX | Links</title>
+<script src="https://kit.fontawesome.com/4f5d2e1b6d.js" crossorigin="anonymous"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap');
+
+body {
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  overflow: hidden;
+  background: linear-gradient(to top, #02010a, #0b132b, #1c2541, #3a506b);
+  color: white;
+  position: relative;
+}
+
+/* Звезды */
+.stars { position: absolute; top: 0; left: 0; width: 100%; height: 100%; overflow: hidden; z-index: 0; }
+.star { position: absolute; width: 2px; height: 2px; background: white; border-radius: 50%; opacity: 0.8; animation: twinkle 4s infinite ease-in-out; }
+@keyframes twinkle { 0%,100% { opacity:0.2; transform: scale(1); } 50% { opacity:1; transform: scale(1.5); } }
+
+/* Падающие звезды */
+.shooting-star {
+  position: absolute;
+  width: 3px;
+  height: 100px;
+  background: linear-gradient(180deg, white, transparent);
+  opacity: 0.8;
+  border-radius: 50%;
+  transform: rotate(45deg);
+  animation: shoot 5s linear infinite;
+}
+
+.shooting-star:nth-child(1) { top: 10%; left: 80%; animation-delay: 2s; }
+.shooting-star:nth-child(2) { top: 20%; left: 60%; animation-delay: 5s; }
+.shooting-star:nth-child(3) { top: 30%; left: 90%; animation-delay: 8s; }
+
+@keyframes shoot {
+  0% { transform: translate(0,0) rotate(45deg); opacity: 0; }
+  10% { opacity: 1; }
+  50% { transform: translate(-400px, 400px) rotate(45deg); opacity: 1; }
+  100% { transform: translate(-600px, 600px) rotate(45deg); opacity: 0; }
+}
+
+/* Отражения */
+.shooting-star::after {
+  content: '';
+  position: absolute;
+  width: 3px;
+  height: 100px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.3), transparent);
+  transform: scaleY(-1);
+  top: 200%; /* отражение под озером */
+  filter: blur(2px);
+}
+
+/* Озеро */
+.lake { position: absolute; bottom: 35%; left: 0; width: 100%; height: 20%; background: linear-gradient(to top, #1e90ff 0%, #4682b4 100%); overflow: hidden; z-index: 1; }
+.wave { position: absolute; width: 200%; height: 100%; background: rgba(255,255,255,0.15); border-radius: 100%; animation: waveMove 6s linear infinite; }
+.wave:nth-child(2) { top: -20%; animation-duration: 9s; opacity: 0.25; }
+@keyframes waveMove { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+
+/* Песок */
+.ground { position: absolute; bottom: 0; width: 100%; height: 35%; background: linear-gradient(to top, #d2b48c 0%, #deb887 100%); animation: sandGlow 6s ease-in-out infinite; z-index: 1; }
+@keyframes sandGlow { 0%,100% { filter: brightness(1); } 50% { filter: brightness(1.1); } }
+
+/* Ник */
+h1 {
+  font-size: 3.5rem;
+  margin-bottom: 40px;
+  background: linear-gradient(270deg, #a020f0, #ff00ff, #8000ff, #a020f0);
+  background-size: 600% 600%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gradientShift 6s ease infinite, pulse 3s infinite;
+  z-index: 2;
+  text-shadow: 0 0 8px rgba(160,32,240,0.6), 0 0 15px rgba(255,0,255,0.5), 0 0 25px rgba(160,32,240,0.3);
+}
+@keyframes gradientShift { 0% { background-position:0% 50%; } 50% { background-position:100% 50%; } 100% { background-position:0% 50%; } }
+@keyframes pulse { 0%,100% { text-shadow:0 0 8px rgba(160,32,240,0.6),0 0 15px rgba(255,0,255,0.5),0 0 25px rgba(160,32,240,0.3); } 50% { text-shadow:0 0 15px rgba(160,32,240,0.9),0 0 35px rgba(255,0,255,0.7),0 0 60px rgba(160,32,240,0.5); } }
+
+/* Кнопки */
+.links { display:flex; flex-direction:column; gap:18px; z-index:2; }
+a { display:flex; align-items:center; justify-content:center; gap:12px; width:280px; padding:14px; font-size:18px; font-weight:600; color:white; text-decoration:none; border-radius:14px; transition:0.3s; box-shadow:0 4px 12px rgba(0,0,0,0.4); animation: buttonPulse 4s infinite; }
+a:hover { transform: scale(1.2); box-shadow: 0 8px 25px rgba(255,255,255,0.8); }
+@keyframes buttonPulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+.insta { background: linear-gradient(45deg,#f09433,#e6683c,#dc2743,#bc1888,#833ab4); }
+.tg { background:#0088cc; }
+.yt { background:#ff0000; }
+.twitch { background:#9146ff; }
+</style>
+</head>
+<body>
+  <!-- Звезды -->
+  <div class="stars">
+    <!-- мерцающие -->
+    <div class="star" style="top:10%; left:15%; animation-delay:0s;"></div>
+    <div class="star" style="top:20%; left:40%; animation-delay:1s;"></div>
+    <div class="star" style="top:30%; left:70%; animation-delay:2s;"></div>
+    <div class="star" style="top:50%; left:25%; animation-delay:3s;"></div>
+    <div class="star" style="top:60%; left:80%; animation-delay:1.5s;"></div>
+    <div class="star" style="top:15%; left:90%; animation-delay:2.5s;"></div>
+    <div class="star" style="top:75%; left:60%; animation-delay:3.5s;"></div>
+    <div class="star" style="top:5%; left:50%; animation-delay:4s;"></div>
+
+    <!-- падающие со отражением -->
+    <div class="shooting-star"></div>
+    <div class="shooting-star"></div>
+    <div class="shooting-star"></div>
+  </div>
+
+  <!-- Озеро и песок -->
+  <div class="lake">
+    <div class="wave"></div>
+    <div class="wave"></div>
+  </div>
+  <div class="ground"></div>
+
+  <!-- Контент -->
+  <h1>LoveTrackX</h1>
+  <div class="links">
+    <a href="https://www.instagram.com/maksik.k.kk?igsh=MW5raGZveWdqcWVkNg==" class="insta" target="_blank"><i class="fab fa-instagram"></i> Instagram</a>
+    <a href="https://t.me/+6-s_oBe4JRUxYjMy" class="tg" target="_blank"><i class="fab fa-telegram"></i> Telegram Musik</a>
+    <a href="https://www.youtube.com/@Love_Track-x4f" class="yt" target="_blank"><i class="fab fa-youtube"></i> YouTube</a>
+    <a href="https://twitch.tv/lovetrackx" class="twitch" target="_blank"><i class="fab fa-twitch"></i> Twitch</a>
+  </div>
+</body>
+</html>
